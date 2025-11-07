@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5712038A2EBD7108007EFE7F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 571203892EBD7108007EFE7F /* FirebaseAuth */; };
 		5762CE912E5371F90057D70F /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 5762CE902E5371F90057D70F /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
@@ -78,6 +79,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5762CE912E5371F90057D70F /* FirebaseFirestore in Frameworks */,
+				5712038A2EBD7108007EFE7F /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -139,6 +141,7 @@
 			name = WorkoutLog;
 			packageProductDependencies = (
 				5762CE902E5371F90057D70F /* FirebaseFirestore */,
+				571203892EBD7108007EFE7F /* FirebaseAuth */,
 			);
 			productName = WorkoutLog;
 			productReference = 575A64202E36847200324B03 /* WorkoutLog.app */;
@@ -593,6 +596,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		571203892EBD7108007EFE7F /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5762CE8F2E5371F90057D70F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
 		5762CE902E5371F90057D70F /* FirebaseFirestore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5762CE8F2E5371F90057D70F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

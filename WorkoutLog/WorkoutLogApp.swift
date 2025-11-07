@@ -43,15 +43,17 @@ struct WorkoutLogApp: App {
     var body: some Scene {
         WindowGroup {
             if let fbVM = fbVM {
-                LogView(userVM: userVM)
-                    .environment(fbVM)
-                    .task {
-                        userVM.lifts = await fbVM.getLifts(userID: userVM.user.id)
-                    }
+                if let _ = fbVM.authUserID {
+                    LogView(userVM: userVM)
+                        .task {
+                            userVM.lifts = await fbVM.getLifts()
+                        }
+                } else {
+                    AuthView()
+                }
             } else {
                 ProgressView("Loading...")
                     .task {
-                        // initialize AFTER FirebaseApp.configure() runs
                         fbVM = FirebaseViewModel.vm
                     }
             }
