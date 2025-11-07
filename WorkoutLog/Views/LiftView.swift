@@ -13,7 +13,7 @@ struct LiftView: View {
     @Environment(\.dismiss) var dismiss
     var userVM: UserViewModel
     @State var inputMuscles: Set<Muscle>
-    @Environment(FirebaseViewModel.self) var fbVM: FirebaseViewModel
+    var fbVM: FirebaseViewModel = FirebaseViewModel.vm
     var body: some View {
         VStack {
             HStack {
@@ -61,7 +61,7 @@ struct LiftView: View {
                 Button {
                     userVM.removeLift(lift: lift)
                     Task {
-                        await fbVM.removeLift(userID: userVM.user.id, liftID: lift.id.uuidString)
+                        await fbVM.removeLift( liftID: lift.id.uuidString)
                     }
                     dismiss()
                 } label: {
@@ -76,7 +76,7 @@ struct LiftView: View {
                     lift.muscles = Array(inputMuscles)
                     userVM.updateLift(lift: lift)
                     Task {
-                        await fbVM.addOrUpdateLift(lift: lift, userID: userVM.user.id)
+                        await fbVM.addOrUpdateLift(lift: lift)
                     }
                     dismiss()
                 } label: {

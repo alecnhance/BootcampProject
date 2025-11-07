@@ -39,7 +39,7 @@ struct LogView: View {
     @State var inputMuscles: Set<Muscle> = []
     @State var showCardio: Bool = false
     @State var insertDate: Date = Date()
-    @Environment(FirebaseViewModel.self) var fbVM: FirebaseViewModel
+    @State var fbVM: FirebaseViewModel = FirebaseViewModel.vm
     var body: some View {
         NavigationStack {
             GeometryReader { geometry in
@@ -70,9 +70,15 @@ struct LogView: View {
                                     WorkoutCard(workout: workout)
                                 })
                             }
+                            if userVM.lifts.count == 0 {
+                                liftPlaceholder
+                            }
                         } else {
                             ForEach(userVM.cardios.sortedBy(\.name, ascending: true)) { cardio in
                                 WorkoutCard(workout: cardio)
+                            }
+                            if userVM.cardios.isEmpty {
+                                cardioPlaceholder
                             }
                         }
                     }
@@ -86,6 +92,31 @@ struct LogView: View {
                     sheetView.background(Color(red: 0.1, green: 0.1, blue: 0.1))
                 }
             }
+        }
+    }
+    
+    var cardioPlaceholder: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color(red: 0.1, green: 0.1, blue: 0.1))
+                .frame(height: UIScreen.main.bounds.height * 0.16)
+            HStack {
+                Text("Cardio Functionality Coming Soon").foregroundStyle(.white).font(.title)
+            }
+        }
+    }
+    
+    var liftPlaceholder: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color(red: 0.1, green: 0.1, blue: 0.1))
+                .frame(height: UIScreen.main.bounds.height * 0.16)
+            HStack {
+                Text("Add a new lift!").foregroundStyle(.white).font(.title)
+                Image(systemName: "plus.circle").foregroundStyle(.white).font(.system(size: 35)).padding()
+            }
+        }.onTapGesture {
+            showingSheet = true
         }
     }
     
@@ -156,7 +187,7 @@ struct LogView: View {
                     let tempLift = Lift(name: inputName, date: insertDate, numberSets: Int(inputSets) ?? -1, muscles: Array(inputMuscles), numberPRs: Int(inputPRs) ?? -1)
                     userVM.addLift(lift: tempLift)
                     Task {
-                        await fbVM.addOrUpdateLift(lift: tempLift, userID: userVM.user.id)
+                        await fbVM.addOrUpdateLift(lift: tempLift)
                     }
                     inputName = ""
                     inputSets = ""
@@ -253,5 +284,20 @@ struct WorkoutCard: View {
 }
 
 #Preview {
-    LogView(userVM: UserViewModel(cardios: [Cardio(name: "Seated Bike", date: Calendar.current.date(byAdding: .day, value: -2, to: Date()) ?? Date(), minutes: 30, calories: 300, maxHR: 150), Cardio(name: "Eliptical", date: Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date(), minutes: 45, calories: 400, maxHR: 140)],lifts: [Lift(name: "Push", date: Calendar.current.date(byAdding: .day, value: 0, to: Date()) ?? Date(), numberSets: 15, muscles: [.chest, .biceps, .triceps], numberPRs: 2), Lift(name: "Pull", date: Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date(), numberSets: 15, muscles: [.chest, .biceps, .triceps], numberPRs: 2), Lift(name: "Legs", date: Calendar.current.date(byAdding: .day, value: 2, to: Date()) ?? Date(), numberSets: 15, muscles: [.chest, .biceps, .triceps], numberPRs: 2)]))
+    let userVM = UserViewModel(
+        cardios: [
+            Cardio(name: "Seated Bike", date: Calendar.current.date(byAdding: .day, value: -2, to: Date()) ?? Date(), minutes: 30, calories: 300, maxHR: 150),
+            Cardio(name: "Eliptical", date: Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date(), minutes: 45, calories: 400, maxHR: 140)
+        ],
+//        lifts: [
+//            Lift(name: "Push", date: Calendar.current.date(byAdding: .day, value: 0, to: Date()) ?? Date(), numberSets: 15, muscles: [.chest, .biceps, .triceps], numberPRs: 2),
+//            Lift(name: "Pull", date: Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date(), numberSets: 15, muscles: [.chest, .biceps, .triceps], numberPRs: 2),
+//            Lift(name: "Legs", date: Calendar.current.date(byAdding: .day, value: 2, to: Date()) ?? Date(), numberSets: 15, muscles: [.chest, .biceps, .triceps], numberPRs: 2)
+//        ]
+        lifts: []
+    )
+
+    let fbVM = FirebaseViewModel.vm
+
+    LogView(userVM: userVM)
 }
